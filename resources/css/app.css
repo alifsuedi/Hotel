@@ -1,0 +1,24 @@
+/* Custom app styles for MyHotel theme */
+
+:root{
+    --brand-1: #0066ff;
+    --brand-2: #6f42c1;
+    --bg: #f8fafc;
+    --muted: #6c757d;
+}
+
+body{background:var(--bg)}
+
+.card-room .card-body{padding:1rem}
+.meta-row{font-size:.95rem;color:var(--muted)}
+
+.capacity-badge{background:#eef2ff;color:var(--brand-2);padding:6px 10px;border-radius:8px;font-weight:600}
+
+.small-muted{color:var(--muted);font-size:.92rem}
+
+/* Responsive hero tweaks */
+@media (max-width:768px){
+    .site-hero{padding:36px 0}
+    .card-img-top{height:160px}
+}
+
