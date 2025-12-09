@@ -15,6 +15,9 @@ return new class extends Migration {
             $table->date('check_out');
             $table->decimal('total_price', 10, 2);
             $table->string('status')->default('pending');
+                $table->string('payment_method')->nullable();
+                $table->string('payment_status')->default('pending');
+                $table->string('payment_receipt')->nullable();
             $table->timestamps();
         });
     }

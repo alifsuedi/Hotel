@@ -10,6 +10,31 @@ use Illuminate\Support\Facades\Redirect;
 
 class BookingController extends Controller
 {
+    public function uploadPayment(Request $request, Booking $booking)
+    {
+        if ($booking->user_id !== Auth::id()) {
+            abort(403);
+        }
+        $request->validate([
+            'payment_receipt' => 'required|image|max:2048',
+        ]);
+        $path = $request->file('payment_receipt')->store('payments', 'public');
+        $booking->payment_receipt = $path;
+        $booking->payment_status = 'waiting_verification';
+        $booking->save();
+        return back()->with('success', 'Bukti pembayaran berhasil diupload. Menunggu verifikasi admin.');
+    }
+    public function payment(Booking $booking)
+    {
+        // Pastikan hanya user yang berhak bisa akses
+        if ($booking->user_id !== Auth::id()) {
+            abort(403);
+        }
+        $nights = \Carbon\Carbon::parse($booking->check_in)->diffInDays(\Carbon\Carbon::parse($booking->check_out));
+        $nights = $nights > 0 ? $nights : 1;
+        return view('bookings.payment', compact('booking', 'nights'));
+    }
+
     public function create(Room $room)
     {
         return view('bookings.create', compact('room'));
@@ -20,6 +45,7 @@ class BookingController extends Controller
         $request->validate([
             'check_in' => 'required|date',
             'check_out' => 'required|date|after:check_in',
+            'payment_method' => 'required|in:transfer,cod',
         ]);
 
         // If user not logged in, redirect to login with intended
@@ -52,10 +78,12 @@ class BookingController extends Controller
             'check_in' => $request->check_in,
             'check_out' => $request->check_out,
             'total_price' => $total,
-            'status' => 'confirmed',
+            'status' => 'pending',
+            'payment_method' => $request->payment_method,
+            'payment_status' => 'pending',
         ]);
 
-        return redirect()->route('rooms.show', $room)->with('success', 'Booking berhasil dibuat. Terima kasih!');
+        return redirect()->route('bookings.payment', $booking)->with('success', 'Booking berhasil dibuat. Silakan lanjutkan pembayaran.');
     }
 
     public function myBookings()
@@ -64,7 +92,6 @@ class BookingController extends Controller
             ->with('room')
             ->orderBy('created_at', 'desc')
             ->get();
-        
         return view('bookings.my', compact('bookings'));
     }
 }

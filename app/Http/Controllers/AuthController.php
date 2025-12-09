@@ -55,6 +55,11 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials, $request->has('remember'))) {
             $request->session()->regenerate();
+            // Jika ada booking_intent, redirect ke halaman booking kamar yang dipilih
+            if ($request->session()->has('booking_intent') && $request->session()->has('room_id')) {
+                $roomId = $request->session()->get('room_id');
+                return redirect()->route('bookings.create', ['room' => $roomId]);
+            }
             return redirect()->intended('/');
         }
 

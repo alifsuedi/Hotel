@@ -38,6 +38,15 @@
                     
                     <form method="POST" action="{{ route('bookings.store', $room) }}">
                         @csrf
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                <i class="bi bi-credit-card me-1"></i>Metode Pembayaran
+                            </label>
+                            <select name="payment_method" class="form-control form-control-lg" required style="border-radius: 12px;">
+                                <option value="transfer" {{ old('payment_method') == 'transfer' ? 'selected' : '' }}>Transfer Bank</option>
+                                <option value="cod" {{ old('payment_method') == 'cod' ? 'selected' : '' }}>Bayar di Tempat</option>
+                            </select>
+                        </div>
                         
                         <!-- Room Info -->
                         <div class="alert" style="background: #f8f9fa; border: none; border-radius: 12px; border-left: 4px solid var(--brand-1);">
@@ -57,13 +66,13 @@
                                 <label class="form-label fw-semibold">
                                     <i class="bi bi-calendar-event me-1"></i>Tanggal Check-in
                                 </label>
-                                <input type="date" name="check_in" class="form-control form-control-lg" required value="{{ old('check_in') }}" style="border-radius: 12px;" min="{{ date('Y-m-d') }}">
+                                <input type="date" name="check_in" class="form-control form-control-lg" required value="{{ session('booking_intent.check_in', old('check_in')) }}" style="border-radius: 12px;" min="{{ date('Y-m-d') }}">
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label fw-semibold">
                                     <i class="bi bi-calendar-event me-1"></i>Tanggal Check-out
                                 </label>
-                                <input type="date" name="check_out" class="form-control form-control-lg" required value="{{ old('check_out') }}" style="border-radius: 12px;" min="{{ date('Y-m-d', strtotime('+1 day')) }}">
+                                <input type="date" name="check_out" class="form-control form-control-lg" required value="{{ session('booking_intent.check_out', old('check_out')) }}" style="border-radius: 12px;" min="{{ date('Y-m-d', strtotime('+1 day')) }}">
                             </div>
                         </div>
 
