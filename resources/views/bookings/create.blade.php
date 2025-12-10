@@ -115,6 +115,14 @@
                                 <span class="text-muted">Jumlah malam</span>
                                 <span id="nights">1 malam</span>
                             </div>
+                            <div class="d-flex justify-content-between mb-2" id="subtotal-row">
+                                <span class="text-muted">Subtotal</span>
+                                <span id="subtotal">Rp {{ number_format($room->price,0,',','.') }}</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2" id="discount-row" style="display: none;">
+                                <span class="text-success"><i class="bi bi-gift-fill me-1"></i>Diskon Promo (30%)</span>
+                                <span class="text-success fw-bold" id="discount">- Rp 0</span>
+                            </div>
                             <div class="d-flex justify-content-between mb-2">
                                 <span class="text-muted">Biaya layanan</span>
                                 <span class="text-success">Gratis</span>
@@ -122,8 +130,16 @@
                             <hr>
                             <div class="d-flex justify-content-between">
                                 <span class="fw-bold">Total Pembayaran</span>
-                                <span class="fw-bold fs-5" style="color: var(--brand-1);">Rp {{ number_format($room->price,0,',','.') }}</span>
+                                <span class="fw-bold fs-5" id="total-price" style="color: var(--brand-1);">Rp {{ number_format($room->price,0,',','.') }}</span>
                             </div>
+                        </div>
+
+                        <!-- Promo Alert -->
+                        <div class="alert alert-warning" id="promo-info" style="display: none; border: none; border-radius: 10px; background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%); color: white;">
+                            <small class="d-flex align-items-center">
+                                <i class="bi bi-gift-fill me-2"></i>
+                                <span><strong>Promo Aktif!</strong> Anda hemat 30% untuk booking 3 malam atau lebih</span>
+                            </small>
                         </div>
 
                         <div class="alert alert-success" style="border: none; border-radius: 10px; background: #E8F5E9;">
@@ -153,14 +169,34 @@
 document.addEventListener('DOMContentLoaded', function() {
     const checkin = document.querySelector('input[name="check_in"]');
     const checkout = document.querySelector('input[name="check_out"]');
+    const pricePerNight = {{ $room->price }};
     
     function updateNights() {
         if (checkin.value && checkout.value) {
             const start = new Date(checkin.value);
             const end = new Date(checkout.value);
             const nights = Math.ceil((end - start) / (1000 * 60 * 60 * 24));
+            
             if (nights > 0) {
                 document.getElementById('nights').textContent = nights + ' malam';
+                
+                const subtotal = nights * pricePerNight;
+                document.getElementById('subtotal').textContent = 'Rp ' + subtotal.toLocaleString('id-ID');
+                
+                // Promo: Diskon 30% untuk 3 malam atau lebih
+                if (nights >= 3) {
+                    const discount = subtotal * 0.30;
+                    const total = subtotal - discount;
+                    
+                    document.getElementById('discount-row').style.display = 'flex';
+                    document.getElementById('discount').textContent = '- Rp ' + discount.toLocaleString('id-ID');
+                    document.getElementById('total-price').textContent = 'Rp ' + total.toLocaleString('id-ID');
+                    document.getElementById('promo-info').style.display = 'block';
+                } else {
+                    document.getElementById('discount-row').style.display = 'none';
+                    document.getElementById('total-price').textContent = 'Rp ' + subtotal.toLocaleString('id-ID');
+                    document.getElementById('promo-info').style.display = 'none';
+                }
             }
         }
     }

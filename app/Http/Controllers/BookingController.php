@@ -72,6 +72,13 @@ class BookingController extends Controller
         $nights = (new \Carbon\Carbon($request->check_in))->diffInDays(new \Carbon\Carbon($request->check_out));
         $total = $nights * $room->price;
 
+        // Promo: Diskon 30% untuk booking 3 malam atau lebih
+        $discount = 0;
+        if ($nights >= 3) {
+            $discount = $total * 0.30; // Diskon 30%
+            $total = $total - $discount;
+        }
+
         $booking = Booking::create([
             'user_id' => Auth::id(),
             'room_id' => $room->id,

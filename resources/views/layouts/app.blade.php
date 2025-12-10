@@ -283,38 +283,7 @@
   </div>
 </nav>
 
-<section class="site-hero">
-  <div class="container">
-    <div class="row justify-content-center text-center">
-      <div class="col-lg-10">
-        <h1>Temukan Kamar Impian Anda<br>dengan Harga Terbaik</h1>
-        <p class="hero-sub">Pilihan 150+ kamar premium untuk berbagai kebutuhan — dari ekonomis sampai suite mewah.<br>Booking cepat, aman, dan mudah!</p>
-        
-        <div class="search-box row g-2 mx-auto" style="max-width: 700px;">
-          <div class="col-md-4">
-            <input type="date" class="form-control" placeholder="Check-in">
-          </div>
-          <div class="col-md-4">
-            <input type="date" class="form-control" placeholder="Check-out">
-          </div>
-          <div class="col-md-4">
-            <a href="{{ route('rooms.index') }}" class="btn btn-primary w-100">
-              <i class="bi bi-search me-2"></i>Cari Kamar
-            </a>
-          </div>
-        </div>
-        
-        <div class="mt-4">
-          <span class="badge bg-light text-dark me-2 px-3 py-2"><i class="bi bi-shield-check me-1"></i>Pembayaran Aman</span>
-          <span class="badge bg-light text-dark me-2 px-3 py-2"><i class="bi bi-clock me-1"></i>Konfirmasi Instan</span>
-          <span class="badge bg-light text-dark px-3 py-2"><i class="bi bi-star-fill me-1"></i>Rating 4.8/5</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="container mb-5" style="margin-top: 80px;">
+<div class="container mb-5" style="margin-top: 30px;">
     @if(session('success'))
         <div class="alert alert-success alert-dismissible fade show" role="alert" style="border-radius:12px; border-left:4px solid #28a745;">
             <i class="bi bi-check-circle-fill me-2"></i>{{ session('success') }}

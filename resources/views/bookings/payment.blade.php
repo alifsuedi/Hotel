@@ -10,6 +10,11 @@
                 <strong>Check-in:</strong> {{ $booking->check_in }}<br>
                 <strong>Check-out:</strong> {{ $booking->check_out }}<br>
                 <strong>Jumlah malam:</strong> {{ $nights }} malam<br>
+                @if($nights >= 3)
+                    <div class="alert alert-success mt-2 mb-2" style="border-radius: 8px;">
+                        <i class="bi bi-gift-fill me-2"></i><strong>Promo Aktif!</strong> Anda hemat 30% (Rp {{ number_format(($nights * $booking->room->price * 0.30), 0, ',', '.') }})
+                    </div>
+                @endif
                 <strong>Total:</strong> Rp {{ number_format($booking->total_price,0,',','.') }}<br>
                 <strong>Metode:</strong> {{ ucfirst($booking->payment_method) }}
             </div>

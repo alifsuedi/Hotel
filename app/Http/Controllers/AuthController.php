@@ -33,12 +33,15 @@ class AuthController extends Controller
 
         Auth::login($user);
 
+        $request->session()->regenerate();
+
         // If we had a pending booking intent, continue
-        if ($request->session()->has('booking_intent')) {
-            return redirect()->intended('/');
+        if ($request->session()->has('booking_intent') && $request->session()->has('room_id')) {
+            $roomId = $request->session()->get('room_id');
+            return redirect()->route('bookings.create', ['room' => $roomId])->with('success', 'Registrasi berhasil! Silakan lanjutkan booking Anda.');
         }
 
-        return redirect('/');
+        return redirect()->route('rooms.index')->with('success', 'Registrasi berhasil! Selamat datang di MyHotel.');
     }
 
     public function showLoginForm()
